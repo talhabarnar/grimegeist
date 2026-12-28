@@ -44,3 +44,7 @@ The checks cover procedural connectivity and variation, selectable board sizes, 
 ## Version
 
 V12 — procedural generation, endless stages, persistent XP and the upgrade workshop.
+
+## License
+
+Released under the [MIT License](LICENSE).
