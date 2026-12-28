@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimegeist: The Filthy Crown | Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#101a2b;--line:#263b5b;--cyan:#50f0d0;--yellow:#ffdc67;--ink:#edf6ff;--muted:#94a9c5}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 10%,#1e3352 0,#080e19 58%);color:var(--ink);font-family:ui-monospace,Consolas,monospace}body{display:flex;align-items:center;justify-content:center;padding:18px 12px 24px}main{width:min(100%,660px)}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 3px 12px}.badge{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(26px,6vw,44px);line-height:1;letter-spacing:-.08em;color:var(--yellow);margin:5px 0 0;text-shadow:0 3px #9a5527}.tag{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}.machine{border:2px solid #38516f;background:linear-gradient(165deg,#192940,#0d1422);padding:10px;border-radius:20px;box-shadow:0 20px 75px #0007,inset 0 1px #526985}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.stat{background:#080e1a;border:1px solid #253854;border-radius:9px;padding:8px 7px;min-width:0}.stat small{display:block;color:#9baec7;font-size:11px;letter-spacing:.07em;margin-bottom:5px}.stat strong{font-size:clamp(17px,4vw,24px);font-weight:800;color:var(--yellow);white-space:nowrap}.stat:last-child strong{color:#ff7f98;font-size:clamp(15px,3.7vw,22px);letter-spacing:1px}.meter{height:5px;background:#080f19;border-radius:3px;overflow:hidden;margin:5px 1px 10px}.meter i{height:100%;width:0%;background:linear-gradient(90deg,#10c9a1,#b0ffe3);display:block;transition:width .15s}.screen{position:relative;background:#050a13;border:2px solid #304564;border-radius:10px;overflow:hidden;aspect-ratio:21/19;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0,transparent 3px,#00000018 4px);z-index:1}.overlay{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#040914a8;backdrop-filter:blur(3px);padding:20px;text-align:center}.overlay[hidden]{display:none}.box{max-width:360px;background:#101b2de8;border:1px solid #47698b;border-radius:16px;padding:20px 18px;box-shadow:0 16px 50px #0009}.box .eyebrow{font-size:13px;color:var(--cyan);font-weight:700;letter-spacing:.12em}.box h2{font-size:clamp(24px,6vw,36px);color:var(--yellow);margin:10px 0;letter-spacing:-.07em;line-height:1.1}.box p{font-family:system-ui,sans-serif;color:#e1eeff;font-size:15px;line-height:1.5;margin:12px 0 16px}button{font:inherit;cursor:pointer;touch-action:manipulation;color:var(--ink);border:1px solid #3c577a;background:#172944;border-radius:9px;padding:10px 14px;font-weight:700}button:hover{background:#263e5b}button:focus-visible{outline:2px solid white;outline-offset:2px}button.primary{background:var(--yellow);color:#242113;border-color:#f8de8c;font-size:17px;box-shadow:0 4px #82652d;padding:12px 20px;width:100%}button.primary:active{transform:translateY(3px);box-shadow:0 1px #82652d}.storyline{display:flex;align-items:center;gap:8px;margin:4px 0 8px;padding:8px 10px;background:#0b1424;border:1px solid #38455e;border-radius:8px}.storyline .crown{font-size:25px;flex:none}.storyline b{display:block;font-size:11px;letter-spacing:.09em;color:#f4cd74}.storyline q{display:block;font:13px/1.4 system-ui,sans-serif;color:#e2eaff}.chapter{font:700 12px system-ui,sans-serif;color:#a9bbd2;margin:3px 2px 7px;display:flex;justify-content:space-between;gap:8px}.chapter strong{color:#78f2dc}.box{max-width:450px;max-height:100%;overflow:auto}.overlay{overflow:auto;overscroll-behavior:contain}.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin:0 0 13px}.settings[hidden]{display:none}.settings label{display:block;font-size:11px;letter-spacing:.05em;color:#b2c3df;font-weight:700}.settings select{display:block;width:100%;font:14px system-ui,sans-serif;background:#0d192b;color:#eff8ff;border:1px solid #405978;border-radius:8px;padding:8px 6px;margin-top:4px;min-height:40px}.settings select:focus-visible{outline:2px solid #ffe282}.storyline{border-color:#5b4b66;background:linear-gradient(100deg,#211f39,#102235)}.machine{box-shadow:0 22px 70px #0008,inset 0 1px #526985,0 0 45px #724fd616}.screen{box-shadow:inset 0 0 18px #030714,0 0 12px #50cae51b}.tag{letter-spacing:.1em}@media(max-width:440px){.settings{grid-template-columns:1fr}.overlay{padding:8px}.box{padding:12px 13px}.box p{font-size:13px;line-height:1.35;margin:5px 0 9px}.box h2{font-size:24px}.settings select{min-height:30px;padding:4px}.settings label{font-size:10px}.settings{gap:5px;margin-bottom:6px}button.primary{padding:8px 12px}}.power{color:#6cf3ec;text-align:center;min-height:24px;padding:6px 0 2px;font-size:13px;font-weight:700}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 0;flex-wrap:wrap}.hint{font-family:system-ui,sans-serif;color:var(--muted);font-size:13px}.tools{display:flex;gap:6px}.tools button{padding:7px 9px;font-size:13px}.controls{display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);justify-content:center;gap:5px;margin:12px auto 0}.controls button{padding:0;font-size:24px;background:#14253a;user-select:none}.controls button:nth-child(1){grid-column:2}.controls button:nth-child(2){grid-column:1;grid-row:2}.controls button:nth-child(3){grid-column:2;grid-row:2}.controls button:nth-child(4){grid-column:3;grid-row:2}.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:#99acc3;font-family:system-ui,sans-serif;font-size:12px;margin-top:12px}.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}@media(pointer:coarse),(max-width:620px){.controls{display:grid}.tag{display:none}.hint{font-size:12px}.machine{padding:8px}}@media(max-height:780px) and (min-width:620px) and (pointer:fine){main{width:min(100%,570px)}body{padding:10px}}
+
+/* V4 HD arcade display */
+@media(min-width:700px){main{width:min(100%,860px,max(610px,calc((100dvh - 246px) * 1.105)))}body{padding:10px 14px 16px}.machine{padding:12px}.stat{padding:7px 11px}.storyline{padding:7px 11px}.legend{margin-top:9px}}
+@media(min-width:1100px) and (min-height:1050px){main{width:min(100%,910px,calc((100dvh - 256px) * 1.105))}}
+@media(min-width:700px) and (max-height:800px){main{width:min(100%,max(570px,calc((100dvh - 224px) * 1.105)))}}
+.screen{border:3px solid #4b6484;border-radius:12px;box-shadow:0 2px 15px #000b,0 0 28px #536c9b35}.screen:after{background:repeating-linear-gradient(transparent 0,transparent 4px,#00000009 5px)}.badge{letter-spacing:.15em}.machine{border-color:#56718c;box-shadow:0 24px 80px #000a,inset 0 1px #8195ad,0 0 60px #37295866}.chapter{line-height:1.5}.hd-tag{color:#77f0ca;font-size:10px;font-weight:700;letter-spacing:.12em;background:#102f30;border:1px solid #2b6a5f;border-radius:4px;padding:2px 5px;white-space:nowrap}
+main:fullscreen{width:100%;height:100%;background:radial-gradient(ellipse at 50% 15%,#1e3352,#080e19 60%);overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}main:fullscreen header,main:fullscreen .machine,main:fullscreen .legend{width:min(100%,1100px,max(560px,calc((100dvh - 250px)*1.105)))}main:fullscreen header{flex:none}main:fullscreen .machine{flex:none}.box{border:2px solid #657998;background:linear-gradient(160deg,#17263bf5,#0c172cf5);box-shadow:0 16px 60px #000c}
+
+/* V5: width-first arcade layout with genuinely larger tiles. */
+main{--board-ratio:1.154;max-width:1400px}
+#screen{aspect-ratio:15/13}
+.sidebar{min-width:0}.portrait{display:none}.meterlabel{display:flex;justify-content:space-between;color:#a5bbd5;font-size:11px;font-weight:700;letter-spacing:.06em;margin:8px 2px 4px}.meterlabel strong{color:#73e7ca}.board-size{grid-column:1/-1}
+@media(min-width:1000px) and (min-height:600px){
+ body{padding:12px 18px}
+ main{width:min(100%,1420px,calc(max(780px,(100dvh - 120px)*var(--board-ratio)) + 300px));max-width:none}
+ .machine{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;padding:12px}
+ .screen{grid-column:1;grid-row:1;align-self:start;width:100%}
+ .sidebar{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;align-self:stretch;padding:0 1px}
+ .stats{grid-template-columns:1fr 1fr;gap:7px;margin:0}.stat small{font-size:12px}.stat strong{font-size:24px}.stat{padding:12px 10px}.stat:last-child strong{font-size:21px}
+ .meter{margin:0;height:8px}.meterlabel{font-size:11px;margin:4px 0 0}.chapter{display:grid;gap:4px;line-height:1.5;background:#0a1322;border:1px solid #263b57;border-radius:8px;padding:9px}.chapter strong{font-size:11px}
+ .portrait{display:block;max-height:140px;background:radial-gradient(ellipse at center,#3946294a,transparent 70%);border-bottom:1px solid #33455d;overflow:hidden;text-align:center}.portrait svg{height:135px;max-width:100%}
+ .storyline{padding:9px 10px;min-height:70px;align-items:start;margin:0}.storyline .crown{display:none}.storyline q{font-size:14px}.power{padding:8px;border-radius:7px;background:#0a1621;min-height:42px;line-height:1.45;font-size:13px}
+ .toolbar{margin:0;display:block}.hint{display:block;margin:6px 0 10px;line-height:1.4}.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tools button{width:100%;font-size:14px;padding:10px 6px}.legend{margin-top:10px}
+ main:fullscreen{width:100%;max-width:none;justify-content:flex-start}
+ main:fullscreen header,main:fullscreen .machine,main:fullscreen .legend{width:min(100%,1520px,calc(max(800px,(100dvh - 110px)*var(--board-ratio)) + 300px))}
+}
+@media(max-width:999px){.machine{display:flex;flex-direction:column;gap:10px}.sidebar{display:block}.screen{order:2}.sidebar{order:1}.portrait{display:none}.stats{grid-template-columns:repeat(4,1fr)}.sidebar .toolbar{margin-top:7px}.sidebar .storyline{min-height:40px}.sidebar .chapter{margin:6px 0}.sidebar .controls{margin:8px auto 0}.settings select{font-size:13px}}
+@media(max-width:525px){.machine{display:flex}.sidebar{display:contents}.stats{order:0}.meterlabel{order:1;margin:0}.meter{order:2;margin:0}.chapter{order:3}.storyline{order:4}.screen{order:5}.power{order:6}.toolbar{order:7}.controls{order:8}.legend{margin-top:8px}.portrait{display:none}.settings{gap:5px}.box{font-size:13px}.box p{font-size:12px;line-height:1.3}.board-size{grid-column:1/-1}}
+.volume-control{margin-top:9px;padding:9px 10px;border:1px solid #314b62;border-radius:8px;background:#0d192b}.volume-control label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.06em;color:#b9cbe2}.volume-control output{color:#7cf5d5}.volume-control input{width:100%;margin:4px 0 0;accent-color:#65e2c1;cursor:pointer;min-height:20px}.volume-control input:focus-visible{outline:2px solid #ffdf72}.volume-control input:disabled{opacity:.4}
+.streak-card{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;background:linear-gradient(120deg,#12392f,#192b45);border:1px solid #387363;border-radius:9px;padding:8px 11px;color:#aff7d9}.streak-card>span:first-child{font-size:11px;letter-spacing:.09em;font-weight:800}.streak-card strong{font-size:22px;color:#fff0ab}.streak-card>span:last-child{grid-column:1/-1;font:12px/1.3 system-ui,sans-serif;color:#c0eddb}.streak-card.reward{border-color:#f6d16e;box-shadow:0 0 18px #e1b95755;background:linear-gradient(100deg,#464022,#133d31)}.portrait svg{filter:drop-shadow(0 5px 8px #050e187d);animation:royal-float 3.2s ease-in-out infinite}@keyframes royal-float{0%,100%{transform:translateY(1px) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1deg)}}@media(prefers-reduced-motion:reduce){.portrait svg{animation:none}}@media(max-width:525px){.streak-card{order:4;padding:6px 9px}.streak-card strong{font-size:18px}}
+.sound-style-label{margin-top:6px;display:block!important}.sound-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin-top:5px;align-items:center}.sound-choice select{width:100%;min-width:0;font:12px system-ui,sans-serif;background:#162b3f;color:#eaf7ff;border:1px solid #4a657f;border-radius:6px;padding:6px}.sound-choice button{font-size:11px;padding:6px 7px;white-space:nowrap}.sound-choice select:disabled,.sound-choice button:disabled{opacity:.5}.sound-name{display:block;font:11px system-ui,sans-serif;color:#a3ccbb;margin-top:5px}
+
+/* Distinct room materials and themed cabinet */
+main{--room-accent:#78ffdc;--room-trim:#c4a05d}.machine{border-color:color-mix(in srgb,var(--room-trim) 40%,#344b67);background:linear-gradient(155deg,#1b2943,#0c1221 70%);box-shadow:0 24px 80px #000a,0 0 32px color-mix(in srgb,var(--room-accent) 14%,transparent),inset 0 1px #9babc2}.screen{border-color:var(--room-trim);box-shadow:0 0 0 3px #161e2b,0 0 24px color-mix(in srgb,var(--room-trim) 24%,transparent),inset 0 0 14px #070c19}.hd-tag{color:var(--room-accent)}.room-material{font-size:10px;color:var(--room-trim);letter-spacing:.11em;font-weight:800;display:block}.portrait{position:relative;border:1px solid #425b71;border-radius:10px;background:radial-gradient(ellipse at 50% 54%,#5c753d55,transparent 70%),linear-gradient(130deg,#1d273b,#091321);box-shadow:inset 0 0 18px #0004}.portrait .royal-title{display:block;font-weight:800;font-size:10px;color:#ead395;letter-spacing:.17em;padding:6px 0 0}.portrait svg{height:112px;max-height:none}.chapter{border-left:3px solid var(--room-trim)}.meter i{background:linear-gradient(90deg,#209d99,var(--room-accent));box-shadow:0 0 9px var(--room-accent)}.storyline b{color:var(--room-trim)}.stat strong{font-variant-numeric:tabular-nums}.streak-card.reward{box-shadow:0 0 20px #e9c45f50}
+
+.progress-card{background:linear-gradient(145deg,#1b3951,#112230);border:1px solid #416b77;border-radius:9px;padding:8px 10px}.progress-head,.xp-info{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;letter-spacing:.055em}.progress-head>strong{font-size:24px;color:#ffdc67}.xp-info{font-size:11px;font-weight:700;color:#bcd5e8}.xp-info strong{color:#ffd87b}.xp-bar{height:6px;background:#0b1724;border-radius:4px;overflow:hidden;margin:5px 0 8px}.xp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cb5dc,#8bfaaf);transition:width .2s}.progress-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}.progress-actions button{font-size:12px;padding:7px 4px}.seed-text{font:11px/1.5 system-ui;color:#b0cad7;margin-top:4px}.secondary-upgrade{display:block;width:100%;margin-top:7px;padding:8px 10px;font-size:13px}.upgrade-dialog{width:min(720px,94vw);max-height:90vh;color:#eef8ff;background:linear-gradient(150deg,#142a41,#0a1322);border:1.5px solid #6e8caa;box-shadow:0 20px 85px #000d;border-radius:17px;padding:clamp(14px,3vw,24px);overflow:auto}.upgrade-dialog::backdrop{background:#040911c9;backdrop-filter:blur(4px)}.upgrade-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.upgrade-head h2{font-size:clamp(20px,4vw,30px);line-height:1.1;color:#ffe08a;margin:8px 0}.upgrade-sub,.workshop-foot{font:13px/1.5 system-ui;color:#afc7df}.close-upgrade{padding:7px 10px}.workshop-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.workshop-stats>div{background:#0d1d30;border:1px solid #3e5973;border-radius:8px;padding:9px 13px}.workshop-stats small{display:block;color:#bacde0;font-size:11px}.workshop-stats strong{display:block;color:#ffdf76;font-size:26px}.upgrade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upgrade-grid article{background:linear-gradient(160deg,#20354d,#162538);border:1px solid #415f77;border-radius:11px;padding:13px;display:flex;flex-direction:column;gap:7px}.up-icon{font-size:25px}.upgrade-grid h3{font-size:16px;margin:0;color:#f2f5f8}.upgrade-grid h3 span{display:block;color:#92eed2;font-size:12px;margin-top:4px}.upgrade-grid p{font:13px/1.4 system-ui;color:#c3d2e3;margin:0;flex:1}.upgrade-grid b{color:#98f4d2;font-size:14px}.upgrade-grid button{margin-top:4px;padding:9px;font-size:12px;background:#213d45;border-color:#63b8a1;color:#b6ffe4}.upgrade-grid button:disabled{opacity:.45;cursor:default}.workshop-foot{margin:13px 0}.upgrade-dialog .primary{width:100%;margin-top:3px}
+@media(max-width:525px){.upgrade-grid{grid-template-columns:1fr 1fr;gap:6px}.upgrade-grid article{padding:8px}.upgrade-grid h3{font-size:13px}.upgrade-grid p{font-size:12px}.progress-card{order:3}.progress-actions button{font-size:12px}}
+</style></head>
+<body><main><header><div><div class="badge">DOT ARCADE · 01 <span class="hd-tag">HD V12</span></div><h1>GRIMEGEIST</h1></div><div class="tag">THE FILTHY CROWN<br>GHOST ARCADE</div></header>
+<section class="machine" aria-label="Game"><div id="screen" class="screen"><canvas id="game" width="450" height="390" aria-label="Maze game"></canvas><div id="overlay" class="overlay"><div class="box"><div id="eyebrow" class="eyebrow">NIGHT SHIFT</div><h2 id="headline">A royal mess awaits.</h2><p id="message">Lord Grime is the dirtiest ghost in the kingdom, and impossibly arrogant. He calls his filth a masterpiece. As the Palace Sweeper, clean up his mess, dodge his troublesome tricks, and take back the halls.<br><br>Collect detergent to chase the filthy ghosts. Watch out: the Lord can muddy clean tiles again!</p><div id="settings" class="settings"><label for="speedChoice">GAME SPEED<select id="speedChoice"><option value="slow">Slow · relaxed</option><option value="medium" selected>Medium · classic</option><option value="fast">Fast · arcade</option></select></label><label for="mapChoice">PLAY MAP<select id="mapChoice"><option value="random" selected>Endless · random halls</option><option value="campaign">Campaign · all five halls</option><option value="0">Royal Lobby</option><option value="1">Dusty Ballroom</option><option value="2">Filthy Kitchen</option><option value="3">Grime Gallery</option><option value="4">Throne of Filth</option></select></label><label for="sizeChoice" class="board-size">TILE SIZE<select id="sizeChoice"><option value="jumbo">Jumbo · 13 × 11</option><option value="big" selected>Big tiles · 15 × 13</option><option value="classic">Classic · 17 × 15</option><option value="grand">Grand maze · 21 × 19</option></select></label></div><button id="start" class="primary">START CLEANING</button><button id="overlayUpgrades" class="secondary-upgrade">🔧 Workshop</button></div></div></div>
+<aside class="sidebar"><div class="stats"><div class="stat"><small>SCORE</small><strong id="score">00000</strong></div><div class="stat"><small>BEST</small><strong id="high">00000</strong></div><div class="stat"><small>STAGE</small><strong id="level">01</strong></div><div class="stat"><small>LIVES</small><strong id="lives">♥♥♥</strong></div></div><div class="progress-card"><div class="progress-head"><span>SWEEPER LEVEL</span><strong id="playerRank">1</strong></div><div class="xp-info"><span id="xpLabel">0 / 80 XP</span><strong id="upgradePts">0 UP</strong></div><div class="xp-bar" role="progressbar" aria-label="Player experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBar"><i id="xpFill"></i></div><div class="progress-actions"><button id="workshop">🔧 Upgrades</button><button id="newMap">🎲 New map</button></div><div id="shieldStatus" class="seed-text">Shield not installed</div><div id="seedTag" class="seed-text">Map seed —</div></div><div class="meterlabel"><span>PALACE CLEANED</span><strong id="tileCount">0 / 0</strong></div><div class="meter" role="progressbar" aria-label="Clean floor progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+<div class="streak-card"><span>SWEEP STREAK</span><strong id="streakCount">0</strong><span id="streakPraise">Make the palace shine!</span></div><div class="chapter"><span id="chapter">Chapter 1 · The Royal Lobby</span><small id="roomMaterial" class="room-material">ROYAL MARBLE</small><strong><span id="modeBadge">MEDIUM</span> · <span id="spillMeter">GRIME TRICKS: 0</span></strong></div><div class="portrait" aria-hidden="true"><span class="royal-title">HIS GRIMINESS</span><svg viewBox="0 0 150 105" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="glo"><stop stop-color="#8cc65a" stop-opacity=".44"/><stop offset="1" stop-color="#8cc65a" stop-opacity="0"/></radialGradient><linearGradient id="ect" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#f1ffb6"/><stop offset=".35" stop-color="#98c858"/><stop offset="1" stop-color="#355c2b"/></linearGradient><linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#ffbd45"/><stop offset="1" stop-color="#a76822"/></linearGradient></defs><ellipse cx="75" cy="55" rx="70" ry="50" fill="url(#glo)"/><ellipse cx="75" cy="92" rx="34" ry="7" fill="#050a13" opacity=".65"/><path d="M39 87 Q32 58 48 37 Q75 13 102 37 Q118 59 111 86 L99 81 88 91 75 83 62 91 50 81Z" fill="url(#ect)" stroke="#c1e983" stroke-width="1.3"/><path d="M47 42 41 19 59 29 75 8 91 29 109 19 103 42Z" fill="url(#gold)" stroke="#92551b" stroke-width="1.5"/><path d="M48 37H102V44H48Z" fill="#b77829"/><circle cx="75" cy="34" r="7" fill="#8b43b4" stroke="#f4dcff" stroke-width="1.2"/><circle cx="73" cy="32" r="2" fill="#fff0ff"/><circle cx="42" cy="19" r="3.2" fill="#fff0a7"/><circle cx="109" cy="19" r="3.2" fill="#fff0a7"/><ellipse cx="61" cy="59" rx="10" ry="12" fill="#ffffe6"/><ellipse cx="90" cy="59" rx="10" ry="12" fill="#ffffe6"/><circle cx="64" cy="61" r="4.7" fill="#1c3030"/><circle cx="92" cy="61" r="4.7" fill="#1c3030"/><circle cx="62.5" cy="59" r="1.4" fill="#fff"/><circle cx="90.5" cy="59" r="1.4" fill="#fff"/><path d="M49 47 Q59 40 69 47 M81 47 Q91 39 101 47" stroke="#536532" stroke-width="2.7" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="71" rx="6.5" ry="3.7" fill="#e9a69a" opacity=".9"/><ellipse cx="102" cy="71" rx="6.5" ry="3.7" fill="#e9a69a" opacity=".9"/><path d="M62 74 Q77 85 91 72 Q86 93 75 89 Q66 87 62 74Z" fill="#344826"/><path d="M66 76 Q77 81 86 75 L82 81 Q73 84 69 80Z" fill="#fff7dc"/><ellipse cx="79" cy="85" rx="7" ry="2.5" fill="#f2a1a4"/><circle cx="60.5" cy="56.9" r="1.6" fill="#fff"/><circle cx="89" cy="57" r="1.6" fill="#fff"/><circle cx="42" cy="79" r="2.7" fill="#638342"/><circle cx="108" cy="80" r="2.7" fill="#416832"/><circle cx="83" cy="85" r="2.8" fill="#557c37"/><path d="M18 43l3 7-7-3 7-4zm112 29 4 9-9-5 9-4z" fill="#a6c763" opacity=".5"/></svg></div><div class="storyline"><span class="crown">👑</span><div><b>LORD GRIME</b><q id="taunt">How DARE you polish my precious dirt?</q></div></div><div id="power" class="power" aria-live="polite">Clean every dirty tile!</div><div class="toolbar"><span class="hint">Arrow keys / WASD · P: pause · Swipe: turn</span><div class="tools"><button id="pause">⏸ Pause</button><button id="restart">↻ Restart</button><button id="sound">Sound: On</button><button id="fullscreen" title="Expand the arcade">⛶ Full screen</button></div><div class="volume-control"><label for="volume">GAME VOLUME <output id="volumeLabel">80%</output></label><input id="volume" type="range" min="0" max="100" value="80" aria-label="Game sound volume"><label for="soundStyle" class="sound-style-label">POLYPHONIC CLEAN SOUND</label><div class="sound-choice"><select id="soundStyle"><option value="mixed">Mixed · all 15</option><optgroup label="Original favorites"><option value="crystal">Silver bell</option><option value="bubble">Water bubble</option><option value="gold">Warm marimba</option><option value="magic">Fairy shimmer</option><option value="royal">Harp pluck</option></optgroup><optgroup label="Playful arcade"><option value="candy">Candy pop</option><option value="jelly">Jelly bounce</option><option value="pixel">Pixel prize</option><option value="ghost">Ghost giggle</option><option value="orbit">Space sweep</option></optgroup><optgroup label="Delicate instruments"><option value="porcelain">Porcelain drop</option><option value="bamboo">Bamboo tube</option><option value="felt">Felt piano</option><option value="celesta">Celesta glow</option><option value="velvet">Velvet chord</option></optgroup></select><button id="soundPreview" title="Preview selected sound effect">▶ Hear</button></div><small id="soundName" class="sound-name">15 layered stereo effects</small></div></div>
+<div class="controls" aria-label="Touch direction controls"><button data-dir="up" aria-label="Up">▲</button><button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Down">▼</button><button data-dir="right" aria-label="Right">▶</button></div></aside></section><div class="legend"><span style="--c:#b8a077">Dust +10</span><span style="--c:#69efdd">Detergent +50</span><span style="--c:#f78b72">Grime ghost</span><span style="--c:#56a9d5">Clean floor</span></div>
+<dialog id="upgradeDialog" class="upgrade-dialog" aria-label="Sweeper workshop">
+ <div class="upgrade-head"><div><div class="badge">ROYAL WORKSHOP</div><h2>Make your sweeper stronger</h2><p class="upgrade-sub">Your progress is saved locally. Upgrade ranks keep going; their benefits grow more gradually over time.</p></div><button id="closeUpgrade" class="close-upgrade" aria-label="Close workshop">✕</button></div>
+ <div class="workshop-stats"><div><small>PLAYER LEVEL</small><strong id="modalRank">1</strong></div><div><small>UPGRADE POINTS</small><strong id="modalPts">0</strong></div></div>
+ <div class="upgrade-grid">
+ <article><div class="up-icon">⚡</div><h3>Motor boost <span id="uMotorRank">Lv 0</span></h3><p>Move faster with a tuned motor.</p><b id="uMotorEffect">+0% speed</b><button id="uMotor">Upgrade · 1 UP</button></article>
+ <article><div class="up-icon">🧴</div><h3>Detergent tank <span id="uDetergentRank">Lv 0</span></h3><p>Stay in ghost-catching mode longer.</p><b id="uDetergentEffect">+0.0s</b><button id="uDetergent">Upgrade · 1 UP</button></article>
+ <article><div class="up-icon">🛡️</div><h3>Ghost shield <span id="uShieldRank">Lv 0</span></h3><p>Absorb a collision; recharge between hits.</p><b id="uShieldEffect">Not installed</b><button id="uShield">Upgrade · 1 UP</button></article>
+ <article><div class="up-icon">✨</div><h3>XP magnet <span id="uXPRank">Lv 0</span></h3><p>Earn extra XP from every clean and capture.</p><b id="uXPEffect">+0% XP</b><button id="uXP">Upgrade · 1 UP</button></article>
+ </div><p class="workshop-foot">One UP is earned when you level up, plus one for clearing a hall. Current credits and upgrade ranks persist across sessions.</p><button id="doneUpgrade" class="primary">BACK TO GAME</button>
+</dialog></main>
+<script>
+"use strict";
+let W=15,H=13,boardSize="big";const T=30, DIR=[[1,0],[-1,0],[0,1],[0,-1]], keys={ArrowRight:0,d:0,D:0,ArrowLeft:1,a:1,A:1,ArrowDown:2,s:2,S:2,ArrowUp:3,w:3,W:3}, names={right:0,left:1,down:2,up:3};
+const $=id=>document.getElementById(id), canvas=$("game"),ctx=canvas.getContext("2d");let grid=[],dust=[],caps=[],cleanCount=0,total=0,level=1,score=0,lives=3,high=0,player,foes=[],state="ready",power=0,grace=0,combo=0,desired=null,t=0,particles=[],floorFx=[],scoreFx=[],cleanStreak=0,rewardTimer=0,sound=true,volume=.8,soundStyle="mixed",auditionIndex=0,pickupIndex=0,audioCtx,audioMaster,noiseBuffer,spillBudget=0,spillCooldown=0,tauntTimer=0,quoteIndex=0,stageCatch=0,difficulty="medium",mapChoice="random",runSeed=nextSeed(0),shieldCooldown=0;
+const SPEEDS={slow:{player:4.2,ghost:2.25,boost:1.7,step:.12,cap:3.15,power:10},medium:{player:5.2,ghost:2.95,boost:2.1,step:.20,cap:4.25,power:9},fast:{player:6.55,ghost:3.7,boost:2.7,step:.28,cap:5.65,power:8}};
+const PALETTES=[
+ {wall:"#162c51",edge:"#436c91",shine:"#7bbbd5",dirt:"#2b384b",floor:"#124b58",glow:"#78ffdc",trim:"#c4a05d",ornament:"ROYAL MARBLE"},
+ {wall:"#3c255b",edge:"#8257b2",shine:"#e1a7f1",dirt:"#45334f",floor:"#694581",glow:"#f4b6ff",trim:"#f5ca78",ornament:"AMETHYST BALLROOM"},
+ {wall:"#5d3828",edge:"#a46d3e",shine:"#f1bb7c",dirt:"#4b3934",floor:"#316f61",glow:"#cffcaa",trim:"#da985a",ornament:"COPPER & TERRACOTTA"},
+ {wall:"#204759",edge:"#499daf",shine:"#8de6e8",dirt:"#28424d",floor:"#1c6477",glow:"#a0f2ff",trim:"#a4d7d9",ornament:"GLASS GALLERY"},
+ {wall:"#5b233d",edge:"#b35779",shine:"#fda0a5",dirt:"#483040",floor:"#694252",glow:"#ffda8b",trim:"#efbf66",ornament:"GILDED THRONE"}];
+function nextSeed(previous){let n;try{const a=new Uint32Array(1);globalThis.crypto.getRandomValues(a);n=a[0]}catch{n=(Math.random()*4294967296)>>>0}if(n===previous)n=(n+0x9e3779b9)>>>0;return n}
+function newSeed(){runSeed=nextSeed(runSeed)}
+function hashSeed(s,n,k=0){let x=(s^Math.imul(n>>>0,0x9e3779b1)^Math.imul(Math.floor(n/4294967296),0x85ebca6b)^Math.imul(k+1,0xc2b2ae35))>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);return (x^(x>>>16))>>>0}
+function endless(){return mapChoice==="campaign"||mapChoice==="random"}
+function mapIndex(){return mapChoice==="random"?hashSeed(runSeed,level,7)%5:mapChoice==="campaign"?(level-1)%5:Number(mapChoice)}
+// Permanent profile: uncapped progression within JavaScript's safe integer precision.
+const PROFILE_KEY="grimegeist.progress.v1";const UPGRADE_KEYS=["motor","detergent","shield","xp"];
+const MAX_SAFE=Number.MAX_SAFE_INTEGER;
+const asInt=(v,defaultValue=0)=>Number.isSafeInteger(v)&&v>=0?v:defaultValue;
+function freshProfile(){return{rank:1,xp:0,points:0,upgrades:{motor:0,detergent:0,shield:0,xp:0}}}
+function needXP(rank=profile.rank){return Math.min(3000,80+Math.max(0,rank-1)*24)}
+function readProfile(){let p=freshProfile();try{const s=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");if(s&&typeof s==="object"){p.rank=Math.max(1,asInt(s.rank,1));p.xp=Math.min(needXP(p.rank)-1,asInt(s.xp));p.points=asInt(s.points);for(const k of UPGRADE_KEYS)p.upgrades[k]=asInt(s.upgrades?.[k])}}catch{}return p}
+let profile=readProfile();
+function persistProfile(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}catch{}}
+function fraction(n,k){return n/(n+k)}
+function speedBonus(){return .32*fraction(profile.upgrades.motor,5)}
+function powerBonus(){return 12*fraction(profile.upgrades.detergent,6)}
+function xpBonus(){return 1.20*fraction(profile.upgrades.xp,8)}
+function shieldRecharge(){return 50-32*fraction(profile.upgrades.shield,6)}
+function progressUI(){const need=needXP();$("playerRank").textContent=String(profile.rank);$("xpLabel").textContent=profile.xp+" / "+need+" XP";$("upgradePts").textContent=profile.points+" UP";const pct=Math.min(100,Math.floor(profile.xp/need*100));$("xpFill").style.width=pct+"%";$("xpBar").setAttribute("aria-valuenow",pct);$("seedTag").textContent="Map seed "+runSeed.toString(16).toUpperCase().padStart(8,"0");$("shieldStatus").textContent=profile.upgrades.shield===0?"Shield not installed":shieldCooldown<=0?"🛡 Shield ready":"🛡 Recharge: "+Math.ceil(shieldCooldown)+"s";$("newMap").disabled=state==="play";$("workshop").textContent="🔧 Upgrades"+(profile.points?" ("+profile.points+")":"")}
+function grantXP(base){if(!Number.isFinite(base)||base<=0)return;profile.xp=Math.min(MAX_SAFE,profile.xp+Math.max(1,Math.floor(base*(1+xpBonus()))));let gained=0;while(profile.rank<MAX_SAFE&&profile.xp>=needXP()){profile.xp-=needXP();profile.rank++;profile.points=Math.min(MAX_SAFE,profile.points+1);gained++}if(profile.rank===MAX_SAFE)profile.xp=Math.min(profile.xp,needXP()-1);if(gained){if(player){const [x,y]=pos(player);scoreFx.push({x:x+.5,y:y+.15,life:1.1,max:1.1,text:"LEVEL UP!",color:"#ffdf77"})}sfx("success")}persistProfile();progressUI()}
+function clearReward(){grantXP(65+Math.min(80,level*4));profile.points=Math.min(MAX_SAFE,profile.points+1);persistProfile();progressUI()}
+function upgradeUI(){$("modalRank").textContent=String(profile.rank);$("modalPts").textContent=String(profile.points);const rows=[["Motor","motor",Math.round(speedBonus()*100)+"% bonus speed"],["Detergent","detergent","+"+powerBonus().toFixed(1)+"s detergent"],["Shield","shield",profile.upgrades.shield?shieldRecharge().toFixed(1)+"s recharge":"Not installed"],["XP","xp","+"+Math.round(xpBonus()*100)+"% XP"]];for(const [id,key,description]of rows){$("u"+id+"Rank").textContent="Lv "+profile.upgrades[key];$("u"+id+"Effect").textContent=description;$("u"+id).disabled=profile.points<=0||profile.upgrades[key]>=MAX_SAFE}}
+function buyUpgrade(key){if(!UPGRADE_KEYS.includes(key)||profile.points<=0||profile.upgrades[key]>=MAX_SAFE)return false;profile.points--;profile.upgrades[key]++;persistProfile();progressUI();upgradeUI();sfx("success");return true}
+function openWorkshop(){if(state==="play")pauseGame();upgradeUI();const d=$("upgradeDialog");if(!d.open)d.showModal?.()}
+function closeWorkshop(){const d=$("upgradeDialog");if(d.open)d.close?.();progressUI()}
+function theme(){return PALETTES[mapIndex()]}
+function recordKey(){return "grimegeist.best."+difficulty+"."+mapChoice+"."+boardSize}
+function readBest(){try{high=Number(localStorage.getItem(recordKey())||0)}catch{high=0}}
+function speed(){return SPEEDS[difficulty]}
+function playerSpeed(){return (speed().player+Math.min(.65,(level-1)*.04))*(1+speedBonus())}
+function ghostSpeed(e){return power?speed().boost:Math.min(speed().cap,speed().ghost+(level-1)*speed().step+e.i*.13)}
+
+const chapters=["The Royal Lobby","The Dusty Ballroom","The Filthy Kitchen","The Grime Gallery","The Throne of Filth"];
+const quotes=["How DARE you polish my precious dirt?","That is not dust. It is royal decoration!","A vacuum cleaner? How terribly common.","My magnificent mud is worth more than your wheels.","You missed a spot, little machine.","I am not dirty. I am atmospherically textured.","Touch my royal floor again and see what happens!","You clean? I reign!"];
+function say(s){$("taunt").textContent=s;tauntTimer=4.5}
+function setBoardSize(size){const sizes={jumbo:[13,11],big:[15,13],classic:[17,15],grand:[21,19]};if(!sizes[size])return;boardSize=size;[W,H]=sizes[size];$("screen").style.aspectRatio=W+"/"+H;document.documentElement?.style.setProperty("--board-ratio",String(W/H));const main=document.querySelector("main");main?.style?.setProperty?.("--board-ratio",String(W/H));canvasDirty=true;boardLayer=null;boardKey=""}
+function stageName(){return chapters[mapIndex()]+(mapChoice==="campaign"&&level>5?" · Encore "+(Math.floor((level-1)/5)+1):"")}
+function stageHUD(){$("chapter").textContent=(endless()?"Chapter "+level:"Practice")+" · "+stageName();$("roomMaterial").textContent=theme().ornament;document.querySelector("main")?.style?.setProperty?.("--room-accent",theme().glow);document.querySelector("main")?.style?.setProperty?.("--room-trim",theme().trim);$("spillMeter").textContent="GRIME TRICKS: "+spillBudget;$("modeBadge").textContent=difficulty.toUpperCase()}
+
+readBest();
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function maze(n,kind=mapIndex()){
+ const r=rng(hashSeed(runSeed,n,kind)), g=Array.from({length:H},()=>Array(W).fill(1)), cols=(W-1)/2, rows=(H-1)/2, edges=[], ptr=Array.from({length:cols*rows},(_,i)=>i);
+ const find=i=>{while(ptr[i]!==i){ptr[i]=ptr[ptr[i]];i=ptr[i]}return i};
+ const join=(a,b)=>{a=find(a);b=find(b);if(a===b)return false;ptr[a]=b;return true};
+ const idx=(x,y)=>(y-1)/2*cols+(x-1)/2;
+ const outer=(x,y)=>x===1||x===W-2||y===1||y===H-2;const midY=(H-1)/2,midX=(W-1)/2;const odd=z=>Math.round(z/2)*2+1;const bandY=[1,odd((H-3)*.25),odd((H-3)*.75),H-2];const bandX=[1,odd((W-3)*.25),odd((W-3)*.75),W-2];
+ for(let y=1;y<H-1;y+=2)for(let x=1;x<W-1;x+=2){g[y][x]=0;for(const[dx,dy]of [[2,0],[0,2]]){let u=x+dx,v=y+dy;if(u>=W-1||v>=H-1)continue;let horizontal=dx!==0, mx=(x+u)/2,my=(y+v)/2;
+  let bias=0;if(kind===0)bias=outer(x,y)&&outer(u,v)?-1.25:((Math.abs(mx-midX)<1||Math.abs(my-midY)<1)?-.5:0);
+  if(kind===1)bias=(outer(x,y)&&outer(u,v))||(bandY.includes(my)&&horizontal)||(bandX.includes(mx)&&!horizontal)?-1.3:0;
+  if(kind===2)bias=horizontal&&(y%4===1||y===H-2)?-2:!horizontal?.4:0;
+  if(kind===3)bias=!horizontal&&(x%4===1||x===W-2)?-2:horizontal?.35:0;
+  if(kind===4)bias=(horizontal&&(y===1||Math.abs(y-midY)<=1||y===H-2))||(!horizontal&&(x===1||x===W-2))?-1.6:0;
+  edges.push({a:idx(x,y),b:idx(u,v),mx,my,w:r()+bias,bias});
+ }}
+ edges.sort((a,b)=>a.w-b.w);const extra=[];for(const e of edges){if(join(e.a,e.b))g[e.my][e.mx]=0;else extra.push(e)}
+ const loops=Math.max(7,Math.round([33,38,30,27,22][kind]*(cols*rows/90)));shuffle(extra,r).sort((a,b)=>a.bias-b.bias).slice(0,loops).forEach(e=>g[e.my][e.mx]=0);return g
+}
+function open(x,y){return x>=0&&y>=0&&x<W&&y<H&&grid[y][x]===0}
+function entity(x,y,dir){return{x,y,tx:x,ty:y,p:0,dir}}
+function pos(e){return[e.x+(e.tx-e.x)*e.p,e.y+(e.ty-e.y)*e.p]}
+function next(e,d){const[dx,dy]=DIR[d];return open(e.x+dx,e.y+dy)?[e.x+dx,e.y+dy]:null}
+function resetActors(){player=entity(1,H-2,0);desired=null;foes=[entity(W-2,1,1),entity(W-2,H-2,1),entity(1,1,0)].map((e,i)=>({...e,i,home:[e.x,e.y],sleep:1+i*.6}));grace=2}
+function setup(){grid=maze(level,mapIndex());dust=grid.map(row=>row.map(v=>v?0:1));caps=[[1,1],[W-2,1],[W-2,H-2],[Math.floor(W/2)|1,Math.floor(H/2)|1]];caps=caps.filter(([x,y])=>open(x,y)&&!(x===1&&y===H-2));for(const[x,y]of caps)dust[y][x]=2;dust[H-2][1]=0;total=dust.flat().filter(Boolean).length;cleanCount=0;power=0;combo=0;shieldCooldown=0;particles=[];floorFx=[];scoreFx=[];cleanStreak=0;rewardTimer=0;spillBudget=Math.min(18,(difficulty==="slow"?2:difficulty==="medium"?3:5)+2*level);spillCooldown=3;stageCatch=0;quoteIndex=level-1;resetActors();stageHUD();say(quotes[quoteIndex%quotes.length]);stats()}
+function streakUI(){const el=$("streakCount");el.textContent=String(cleanStreak);$("streakPraise").textContent=rewardTimer>0?(cleanStreak%30===0?"ROYAL CLEAN SWEEP!":cleanStreak%20===0?"SPARKLING!":"BEAUTIFUL CLEAN!"):"Make the palace shine!";document.querySelector(".streak-card")?.classList?.toggle("reward",rewardTimer>0)}
+function stats(){streakUI();progressUI();if(score>high){high=score;try{localStorage.setItem(recordKey(),String(high))}catch{}}$("score").textContent=String(score).padStart(5,"0");$("high").textContent=String(high).padStart(5,"0");$("level").textContent=String(level).padStart(2,"0");$("lives").textContent="♥".repeat(Math.max(0,lives))+"♡".repeat(3-Math.max(0,lives));$("tileCount").textContent=cleanCount+" / "+total;const pct=Math.floor(cleanCount/Math.max(1,total)*100);$("progress").style.width=pct+"%";document.querySelector(".meter").setAttribute("aria-valuenow",pct)}
+// Original, local sound effects. No soundtrack and no external audio assets.
+const CLEAN_STYLES=["crystal","bubble","gold","magic","royal","candy","porcelain","bamboo","jelly","felt","celesta","velvet","ghost","pixel","orbit"];const SOUND_NAMES={mixed:"Mixed · all 15",crystal:"Silver bell",bubble:"Water bubble",gold:"Warm marimba",magic:"Fairy shimmer",royal:"Harp pluck",candy:"Candy pop",porcelain:"Porcelain drop",bamboo:"Bamboo tube",jelly:"Jelly bounce",felt:"Felt piano",celesta:"Celesta glow",velvet:"Velvet chord",ghost:"Ghost giggle",pixel:"Pixel prize",orbit:"Space sweep"};
+function readAudioPrefs(){try{const v=localStorage.getItem("grimegeist.volume");if(v!==null&&v!==""&&Number.isFinite(Number(v)))volume=Math.max(0,Math.min(1,Number(v)));sound=localStorage.getItem("grimegeist.sound")!=="off";const style=localStorage.getItem("grimegeist.soundStyle");if(style==="mixed"||CLEAN_STYLES.includes(style))soundStyle=style}catch{}}
+function saveAudioPrefs(){try{localStorage.setItem("grimegeist.volume",String(volume));localStorage.setItem("grimegeist.sound",sound?"on":"off");localStorage.setItem("grimegeist.soundStyle",soundStyle)}catch{}}
+function audioUI(){$("sound").textContent="Sound: "+(sound?"On":"Off");$("volume").value=String(Math.round(volume*100));$("volume").disabled=!sound;$("volumeLabel").textContent=Math.round(volume*100)+"%";$("soundStyle").value=soundStyle;$("soundStyle").disabled=!sound;$("soundPreview").disabled=!sound;$("soundName").textContent=soundStyle==="mixed"?"15 layered stereo effects":SOUND_NAMES[soundStyle]}
+function ensureAudio(){if(!sound||volume===0)return false;try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=volume;audioMaster.connect(audioCtx.destination);const frames=Math.ceil(audioCtx.sampleRate*.4);noiseBuffer=audioCtx.createBuffer(1,frames,audioCtx.sampleRate);const data=noiseBuffer.getChannelData(0);let low=0;for(let i=0;i<frames;i++){low=.3*low+.7*(Math.random()*2-1);data[i]=low}}
+ if(audioCtx.state==="suspended")audioCtx.resume()?.catch(()=>{});return true}catch{return false}}
+function setMaster(){if(!audioMaster||!audioCtx)return;audioMaster.gain.setTargetAtTime(sound?volume:0,audioCtx.currentTime,.022)}
+function tone(startHz,endHz,duration,peak=.07,type="sine",delay=0){const n=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(Math.max(40,startHz),n);o.frequency.exponentialRampToValueAtTime(Math.max(40,endHz),n+duration);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(peak,n+Math.min(.036,duration*.22));g.gain.exponentialRampToValueAtTime(.0001,n+duration);o.connect(g);g.connect(audioMaster);o.start(n);o.stop(n+duration+.01)}
+function whoosh(duration,peak,startHz,endHz,filter="bandpass",delay=0){const n=audioCtx.currentTime+delay,s=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();s.buffer=noiseBuffer;f.type=filter;f.Q.value=filter==="bandpass"?1.05:.55;f.frequency.setValueAtTime(startHz,n);f.frequency.exponentialRampToValueAtTime(endHz,n+duration);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(peak,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+duration);s.connect(f);f.connect(g);g.connect(audioMaster);s.start(n,0,duration);s.stop(n+duration+.01)}
+function cleanStyleFor(index=cleanStreak-1){return soundStyle==="mixed"?CLEAN_STYLES[((index%CLEAN_STYLES.length)+CLEAN_STYLES.length)%CLEAN_STYLES.length]:soundStyle}
+// Five genuinely different acoustic models, rendered as short stereo PCM effects.
+// Polyphony is from simultaneous physical/tonal voices, not one shifted ping.
+const cleanBuffers=new Map(),TAU=Math.PI*2;
+function renderCleanSample(style,rate){
+ const durations={crystal:.42,bubble:.24,gold:.34,magic:.40,royal:.36,candy:.19,porcelain:.29,bamboo:.27,jelly:.31,felt:.46,celesta:.39,velvet:.33,ghost:.45,pixel:.23,orbit:.37},duration=durations[style]||durations.crystal;
+ const n=Math.ceil(rate*duration),L=new Float32Array(n),R=new Float32Array(n),r=rng(6807+CLEAN_STYLES.indexOf(style)*793);
+ const envelope=(t,attack,decay,limit)=>{if(t<0||t>=limit)return 0;const a=Math.min(1,t/attack),f=Math.min(1,(limit-t)/.025);return Math.sin(a*Math.PI/2)**2*Math.exp(-t/decay)*Math.max(0,f)};
+ function voice(delay,limit,pan,fn){
+  const off=Math.round(delay*rate),len=Math.min(n-off,Math.ceil(limit*rate)),left=Math.sqrt((1-pan)/2),right=Math.sqrt((1+pan)/2);
+  for(let i=0;i<len;i++){const t=i/rate,v=fn(t,limit);L[off+i]+=left*v;R[off+i]+=right*v}
+ }
+ function modes(f,partials,t,limit,attack){let y=0;for(const [ratio,amp,decay]of partials){const hz=f*ratio;if(hz<rate*.45)y+=amp*Math.sin(TAU*hz*t)*envelope(t,attack,decay,limit)}return y}
+ function bell(f,delay,pan){voice(delay,.37,pan,(t,d)=>modes(f,[[1,.72,.125],[2.756,.24,.065],[5.40,.12,.031],[8.93,.045,.018]],t,d,.008))}
+ function bubble(f0,f1,delay,pan){let phase=0;voice(delay,.17,pan,(t,d)=>{const hz=f1+(f0-f1)*Math.exp(-t/.042)+13*Math.sin(TAU*12*t)*Math.exp(-t/.06);phase+=TAU*hz/rate;return envelope(t,.021,.054,d)*(.94*Math.sin(phase)+.24*Math.sin(2*phase)*Math.exp(-t/.03))})}
+ function bar(f,delay,pan){voice(delay,.30,pan,(t,d)=>modes(f,[[1,.88,.135],[3.98,.22,.028],[9.02,.075,.011]],t,d,.018))}
+ function string(f,delay,pan){voice(delay,.30,pan,(t,d)=>{let y=0;for(let k=1;k<=8;k++){if(f*k>=rate*.45)break;y+=Math.sin(TAU*f*k*t+.025*k*Math.sin(TAU*7*t))*Math.sin(k*.26*Math.PI)/(k**1.45)*envelope(t,.012,.15/Math.sqrt(k),d)}return y})}
+ function bend(f0,f1,delay,pan,limit,shape){
+  let phase=0;voice(delay,limit,pan,(t,d)=>{const az=t/d;const hz=f0+(f1-f0)*Math.sin(az*Math.PI/2);phase+=TAU*hz/rate;const env=envelope(t,.015,.095,d);return env*shape(phase,t,d)});
+ }
+ switch(style){
+ case "crystal":
+  // High, ringing inharmonic metal/glass modes (no glissando).
+  bell(905,0,-.26);bell(1360,.025,.30);break;
+ case "bubble":
+  // Low resonant liquid pop: curved frequency trajectory and two wet, round resonances.
+  bubble(205,435,0,-.20);bubble(340,575,.045,.25);break;
+ case "gold":
+  // Wooden modal bar: warm low fundamental and rapidly decaying inharmonic mallet modes.
+  bar(329,0,-.28);bar(494,.020,.28);break;
+ case "magic":{
+  // Airy swelling filtered noise with quiet spectral sparkle. No percussive onset.
+  let fast=0,slow=0;voice(0,.39,0,(t,d)=>{const white=r()*2-1;fast+=.55*(white-fast);slow+=.055*(white-slow);const e=Math.sin(Math.PI*t/d)**1.7;return .46*(fast-slow)*e});
+  for(const [f,delay,pan] of [[1160,.025,-.35],[1735,.062,.25],[2440,.085,0]])voice(delay,.30,pan,(t,d)=>.25*Math.sin(TAU*f*t+.05*Math.sin(TAU*19*t))*Math.sin(Math.PI*t/d)**2);
+  break}
+ case "royal":
+  // Plucked-string timbre: decaying harmonic series, with three overlapping soft plucks.
+  string(392,0,-.37);string(588,.032,.04);string(784,.067,.36);break;
+ case "candy":
+  // A small, bright sugar-pop: two soft resonant chirps with a rounded transient.
+  bend(510,910,0,-.25,.18,(p,t,d)=>.86*Math.sin(p)+.09*Math.sin(p*3)*Math.exp(-t/.03));
+  bend(940,1440,.028,.32,.145,(p,t,d)=>.42*Math.sin(p)+.07*Math.sin(p*2));break;
+ case "porcelain":
+  // Thin glazed ceramic vibrates with closely spaced non-harmonic modes.
+  voice(0,.26,-.2,(t,d)=>modes(1120,[[1,.57,.082],[1.46,.42,.061],[2.47,.22,.038],[3.83,.14,.022]],t,d,.011));
+  voice(.026,.23,.3,(t,d)=>modes(1510,[[1,.46,.069],[1.76,.22,.034],[3.05,.10,.018]],t,d,.009));break;
+ case "bamboo":
+  // Hollow struck bamboo tube, low air resonance with a muted high knock.
+  voice(0,.24,-.24,(t,d)=>modes(272,[[1,.94,.095],[2,.17,.035],[3.18,.32,.047],[6.09,.18,.018]],t,d,.019));
+  voice(.023,.23,.28,(t,d)=>modes(408,[[1,.45,.080],[3.05,.25,.028],[5.8,.08,.014]],t,d,.015));break;
+ case "jelly":{
+  // A soft elastic FM wobble, damped oscillations around a low fundamental.
+  for(const [f,delay,pan,amp]of [[245,0,-.22,1],[365,.045,.28,.55]])voice(delay,.255,pan,(t,d)=>{const e=envelope(t,.017,.105,d),mod=2.5*Math.exp(-t/.067)*Math.sin(TAU*(f*.49)*t);return amp*e*Math.sin(TAU*f*t+mod+1.5*Math.sin(TAU*15*t)*Math.exp(-t/.09))});
+  break}
+ case "felt":
+  // Soft double-string piano-like resonances; upper harmonics die early.
+  for(const [f,delay,pan,amp] of [[262,0,-.35,1],[392,.018,.05,.75],[523,.049,.35,.50]])voice(delay,.39,pan,(t,d)=>{let y=0;for(let k=1;k<=7;k++){let hz=f*k*Math.sqrt(1+.0008*k*k);if(hz>=rate*.45)break;const det=1+.0015*k;const w=.64/k**1.8;y+=w*(Math.sin(TAU*hz*t)+.67*Math.sin(TAU*hz*det*t))*envelope(t,.024,.18/k**.55,d)}return amp*y});break;
+ case "celesta":
+  // Tuned metal bar with sweet, high overtones and a short resonant body.
+  voice(0,.35,-.33,(t,d)=>modes(690,[[1,.83,.16],[2.01,.16,.09],[4.1,.26,.053],[7.2,.05,.024]],t,d,.015));
+  voice(.036,.33,.34,(t,d)=>modes(920,[[1,.55,.125],[2.03,.13,.07],[4.04,.11,.04]],t,d,.012));break;
+ case "velvet":
+  // Velvet-like mellow chord swell. No click and no glissando.
+  for(const [f,pan,amp]of [[220,-.3,.55],[330,-.08,.42],[440,.22,.34],[554,.38,.2]])voice(0,.31,pan,(t,d)=>{const e=Math.sin(Math.PI*t/d)**1.45;return amp*e*(Math.sin(TAU*f*t)+.18*Math.sin(TAU*2*f*t)+.05*Math.sin(TAU*3*f*t))});break;
+ case "ghost":{
+  // Cartoon "hoo-hoo" using harmonics filtered around open rounded vowel formants.
+  for(const [f,delay,pan,amp]of [[225,0,-.28,1],[295,.13,.26,.67]])voice(delay,.285,pan,(t,d)=>{const p=TAU*(f*t+7/(TAU*7)*Math.sin(TAU*7*t)),env=Math.sin(Math.PI*t/d)**1.55;let y=0;for(let k=1;k<=9;k++){let hz=k*f;if(hz>=rate*.45)break;const form=.7*Math.exp(-(((hz-560)/170)**2))+.45*Math.exp(-(((hz-1150)/280)**2))+.22/k;y+=form*Math.sin(k*p)/Math.sqrt(k)}return amp*env*y});break}
+ case "pixel":{
+  // A rounded bit-era pulse with odd harmonics, two concurrent voices. Original cue.
+  for(const[f,delay,pan,amp]of [[392,0,-.25,1],[588,.028,.30,.62]])bend(f,f*1.23,delay,pan,.18,(p,t,d)=>amp*(Math.sin(p)+.29*Math.sin(3*p)+.12*Math.sin(5*p)+.055*Math.sin(7*p))*Math.exp(-t/.16));
+  break}
+ case "orbit":{
+  // A soft swept-filter sci-fi whoosh, descending partials and diffuse airy trail.
+  let fstate=0,sstate=0;voice(0,.35,0,(t,d)=>{const white=r()*2-1;fstate+=.38*(white-fstate);sstate+=.035*(white-sstate);const e=Math.sin(Math.PI*t/d)**1.7;return .33*(fstate-sstate)*e});
+  bend(1500,480,0,-.36,.31,(p,t,d)=>.60*Math.sin(p)+.11*Math.sin(2*p));
+  bend(2150,720,.025,.32,.31,(p,t,d)=>.32*Math.sin(p));break}
+ default:return renderCleanSample("crystal",rate);
+ }
+ let energy=0,peak=0;for(let i=0;i<n;i++){energy+=L[i]**2+R[i]**2;peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]))}
+ const rms=Math.sqrt(energy/(2*n)),gain=Math.min(.065/Math.max(rms,1e-8),.245/Math.max(peak,1e-8));
+ for(let i=0;i<n;i++){const fade=Math.min(1,(n-i-1)/Math.max(1,rate*.017));L[i]*=gain*fade;R[i]*=gain*fade}
+ return {left:L,right:R,duration,rate};
+}
+function playClean(style){
+ if(!CLEAN_STYLES.includes(style))style="crystal";
+ let b=cleanBuffers.get(style);
+ if(!b){const samples=renderCleanSample(style,audioCtx.sampleRate);b=audioCtx.createBuffer(2,samples.left.length,samples.rate);b.getChannelData(0).set(samples.left);b.getChannelData(1).set(samples.right);cleanBuffers.set(style,b)}
+ const s=audioCtx.createBufferSource();s.buffer=b;s.connect(audioMaster);s.start(audioCtx.currentTime);
+ return style;
+}
+function playPreview(){if(!ensureAudio())return;try{const style=cleanStyleFor(auditionIndex++);playClean(style);$("soundName").textContent="Playing: "+SOUND_NAMES[style]}catch{}}
+function sfx(kind){if(!ensureAudio())return;try{switch(kind){
+ case "sweep":playClean(cleanStyleFor(pickupIndex++));break;
+ case "mudClean":tone(415,680,.19,.090,"sine");tone(930,1280,.14,.025,"sine",.02);whoosh(.12,.018,630,1500);break;
+ case "success":tone(580,860,.32,.072,"sine");tone(730,1084,.31,.040,"sine");tone(870,1290,.28,.030,"sine");tone(1160,1720,.24,.018,"sine",.015);whoosh(.19,.017,1700,4000,"bandpass",.01);break;
+ case "spill":whoosh(.19,.135,1050,170,"lowpass");tone(145,63,.16,.079,"triangle");break;
+ case "detergent":whoosh(.30,.027,920,4100,"bandpass");tone(450,1000,.25,.074,"sine");tone(675,1500,.25,.040,"sine");tone(900,2000,.23,.026,"sine");tone(1350,3000,.18,.014,"sine",.025);break;
+ case "catch":tone(400,960,.25,.073,"sine");tone(600,1440,.23,.042,"sine");tone(800,1920,.19,.028,"sine");whoosh(.18,.022,1700,3800);break;
+ case "hurt":tone(145,54,.27,.115,"triangle");whoosh(.12,.115,650,160,"lowpass");break;
+ case "clear":whoosh(.40,.030,500,3000);tone(430,690,.43,.074,"sine");tone(540,870,.41,.044,"sine");tone(645,1035,.37,.033,"sine");tone(860,1380,.29,.023,"sine",.025);tone(1290,2070,.24,.013,"sine",.06);break;
+ case "start":tone(330,680,.105,.083,"sine");break;
+ case "preview":tone(480,690,.12,.09,"sine");break;
+ }}catch{}}
+readAudioPrefs();
+function overlay(mode,title,msg,button){state=mode;progressUI();$("eyebrow").textContent=mode==="pause"?"ON BREAK":mode==="over"?"SHIFT OVER":mode==="next"?"CHAPTER COMPLETE":mode==="victory"?"THE KINGDOM IS CLEAN":mode==="mapclear"?"PRACTICE COMPLETE":"NIGHT SHIFT";$("headline").textContent=title;$("message").textContent=msg;$("start").textContent=button;$("overlay").hidden=false;$("settings").hidden=!["ready","over","mapclear"].includes(mode);$("pause").textContent=mode==="pause"?"▶ Resume":"⏸ Pause"}
+function begin(){if(state==="over"||state==="mapclear"){level=1;score=0;lives=3;newSeed();setup()}else if(state==="next"||state==="victory"){level++;setup()}state="play";progressUI();$("overlay").hidden=true;$("pause").textContent="⏸ Pause";sfx("start")}
+function restart(){level=1;score=0;lives=3;newSeed();setup();overlay("ready","A fresh start!","Lord Grime has turned the palace into a filthy kingdom. Clean every tile, avoid his ghosts, and use detergent to chase them down.","START CLEANING")}
+function pauseGame(){if(state==="play"){overlay("pause","Take a breather!","the Palace Sweeper is waiting. Lord Grime refuses to acknowledge your break.","RESUME")}else if(state==="pause")begin()}
+function choose(d){if(state==="ready"||state==="next"||state==="victory"||state==="mapclear")begin();if(state==="play"){desired=d;if(player.p>0&&d===(player.dir^1)){const x=player.x,y=player.y;player.x=player.tx;player.y=player.ty;player.tx=x;player.ty=y;player.p=1-player.p;player.dir=d}}}
+function collect(x,y){const v=dust[y][x];if(!v)return;dust[y][x]=0;cleanCount++;cleanStreak++;const milestone=cleanStreak%10===0;const effectTime=milestone?.7:.42;floorFx.push({x:x+.5,y:y+.5,life:effectTime,duration:effectTime,special:milestone});if(milestone)rewardTimer=1.55;const points=v===2?50:v===3?5:10;score+=points;grantXP(v===2?15:v===3?1:4);if(milestone||v!==1||cleanStreak%4===0)scoreFx.push({x:x+.5,y:y+.35,life:.7,max:.7,text:milestone?"SHINE!":"+"+points,color:milestone?"#fff2a1":v===2?"#a2ffee":"#c7ffec"});for(let i=0;i<(milestone?12:6);i++)particles.push({x:x+.5,y:y+.5,vx:(Math.random()-.5)*2.5,vy:(Math.random()-.5)*2.5,life:.45,c:v===2?"#6ff5dc":"#b8a078"});if(v===2){power=speed().power+powerBonus();combo=0;say("What is that smell? CLEANLINESS?! Absolutely revolting!");sfx("detergent")}else sfx(milestone?"success":v===3?"mudClean":"sweep");stats();if(cleanCount>=total){score+=250;clearReward();stats();sfx("clear");if(!endless()){say("My hall is ruined! It is... CLEAN!");overlay("mapclear","Hall cleared! ✨",stageName()+" is spotless. Score: "+score+". Pick a different hall or replay this one.","PLAY AGAIN")}else if(mapChoice==="campaign"&&level===5){say("My palace... spotless?! The indignity!");overlay("victory","A royal CLEAN SWEEP!","You cleaned all five palace halls and defeated Lord Grime’s filthy reign. Score: "+score+". He will never admit defeat. Continue into endless encore mode?","PLAY ENCORE")}else{say("It was a tactical retreat! Not a defeat!");overlay("next","Spotless! ✨",stageName()+" is clean. +250 bonus, XP and 1 upgrade point! Lord Grime is hiding in the next hall.","NEXT CHAPTER")}}}
+function grimeSpill(x,y){if(power||grace||spillCooldown>0||spillBudget<=0||cleanCount<=0||dust[y][x]!==0||(x===1&&y===H-2))return;const [px,py]=pos(player);if(Math.hypot(x-px,y-py)<2)return;dust[y][x]=3;cleanCount--;spillBudget--;sfx("spill");spillCooldown=Math.max(2.5,5-level*.25);stageHUD();stats();say(["MY MASTERPIECE! I have ruined your clean tile.","Oops? No. That was absolutely intentional.","Behold my royal mud!","A spotless palace? Not on my watch!"][spillBudget%4]);for(let i=0;i<8;i++)particles.push({x:x+.5,y:y+.5,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,life:.45,c:"#8abc51"})}
+function move(e,dt,speed,select,onArrive){let left=dt*speed;while(left>0){if(e.tx===e.x&&e.ty===e.y){const d=select(e);if(d==null)return;const n=next(e,d);if(!n)return;e.dir=d;[e.tx,e.ty]=n;e.p=0}const step=Math.min(left,1-e.p);e.p+=step;left-=step;if(e.p>=.999999){e.x=e.tx;e.y=e.ty;e.p=0;onArrive?.(e.x,e.y);if(state!=="play")return}}}
+function playerDir(e){if(desired!==null&&next(e,desired)){const d=desired;return d}return next(e,e.dir)?e.dir:null}
+function distances(x,y){const dist=Array.from({length:H},()=>Array(W).fill(1e6)),q=[[x,y]];dist[y][x]=0;for(let i=0;i<q.length;i++){let[a,b]=q[i];for(const[dx,dy]of DIR){let u=a+dx,v=b+dy;if(open(u,v)&&dist[v][u]===1e6){dist[v][u]=dist[b][a]+1;q.push([u,v])}}}return dist}
+function enemyDir(e){let opts=[0,1,2,3].filter(d=>next(e,d));if(!opts.length)return null;const reverse=e.dir^1;const alt=opts.filter(d=>d!==reverse);if(alt.length)opts=alt;const [px,py]=pos(player);let aimX=Math.round(px),aimY=Math.round(py);if(!open(aimX,aimY)){aimX=player.x;aimY=player.y}const dist=distances(aimX,aimY);if(!power&&Math.random()<(.20+e.i*.13))return opts[Math.floor(Math.random()*opts.length)];opts.sort((a,b)=>{const A=next(e,a),B=next(e,b);return (power?-1:1)*(dist[A[1]][A[0]]-dist[B[1]][B[0]])});return opts[0]}
+function update(dt){if(state!=="play")return;power=Math.max(0,power-dt);grace=Math.max(0,grace-dt);const oldShield=Math.ceil(shieldCooldown);shieldCooldown=Math.max(0,shieldCooldown-dt);if(oldShield!==Math.ceil(shieldCooldown))progressUI();spillCooldown=Math.max(0,spillCooldown-dt);tauntTimer-=dt;if(tauntTimer<=0)say(quotes[++quoteIndex%quotes.length]);move(player,dt,playerSpeed(),playerDir,collect);if(state!=="play")return;for(const e of foes){e.sleep=Math.max(0,e.sleep-dt);if(e.sleep===0)move(e,dt,ghostSpeed(e),enemyDir,e.i===0?grimeSpill:undefined);const [x,y]=pos(player),[a,b]=pos(e);if(!e.sleep&&Math.hypot(x-a,y-b)<.66){if(power){const bonus=200*2**Math.min(combo++,3);score+=bonus;grantXP(20);scoreFx.push({x:a+.5,y:b+.3,life:.85,max:.85,text:"+"+bonus,color:"#ffe098"});if(e.i===0){stageCatch++;say("Unhand me, you insolent appliance!") }else say("My servants are having a little hygiene crisis.");stats();Object.assign(e,entity(...e.home,e.dir));e.sleep=2.6;sfx("catch")}else if(!grace){if(profile.upgrades.shield>0&&shieldCooldown<=0){shieldCooldown=shieldRecharge();grace=2;scoreFx.push({x:x+.5,y:y+.15,life:1,max:1,text:"SHIELD!",color:"#a4e8ff"});sfx("detergent");say("WHAT? A shield? That is cheating, you shiny little rascal!");resetActors();progressUI();break}lives--;cleanStreak=0;rewardTimer=0;stats();sfx("hurt");if(!lives){say("I WIN! At last, the palace looks appropriately awful.");overlay("over","The filth wins!","Score: "+score+" · Best: "+high+". Lord Grime is unbearably smug. Ready for revenge?", "TRY AGAIN");return}power=0;combo=0;resetActors();say("Mind your manners, peasant! You lost a life.");break}}}if(rewardTimer>0){rewardTimer=Math.max(0,rewardTimer-dt);if(rewardTimer===0)streakUI()}scoreFx=scoreFx.filter(p=>(p.life-=dt)>0);floorFx=floorFx.filter(p=>(p.life-=dt)>0);particles=particles.filter(p=>(p.life-=dt)>0);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt}$("power").textContent=power>0?"DETERGENT MODE · "+power.toFixed(1)+"s · Chase the ghosts!":grace>0?"Protected · "+grace.toFixed(1)+"s":"Clean: "+Math.floor(cleanCount/total*100)+"% · Dirt remaining: "+(total-cleanCount)}
+function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+let boardLayer=null,cleanStamp=null,boardKey="",drawScale=1,canvasDirty=true;
+function refreshCanvas(){
+ if(!canvasDirty)return;canvasDirty=false;
+ const r=canvas.getBoundingClientRect?.();if(!r?.width||!r?.height)return;
+ const dpr=Math.min(2.5,Math.max(1.5,window.devicePixelRatio||1));
+ const w=Math.max(W*T,Math.round(r.width*dpr)),h=Math.round(w*H/W);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;boardLayer=null;boardKey=""}
+ drawScale=w/(W*T);ctx.setTransform(drawScale,0,0,h/(H*T),0,0);
+}
+function rc(c,x,y,w,h,r,fill){c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function grad(c,x,y,w,h,stops){const g=c.createLinearGradient(x,y,x+w,y+h);for(const [p,color]of stops)g.addColorStop(p,color);return g}
+function radial(c,x,y,r,stops){const g=c.createRadialGradient(x,y,0,x,y,r);for(const [p,color]of stops)g.addColorStop(p,color);return g}
+function floorPattern(c,X,Y,k,color,clean,x=0,y=0){
+ c.save();c.translate(X,Y);c.globalAlpha=clean?.21:.13;c.strokeStyle=color;c.fillStyle=color;c.lineWidth=.7;
+ if(k===0){ // marble veins and inlaid corner tesserae
+  c.beginPath();c.moveTo(2,19);c.bezierCurveTo(9,17,10,5,17,4);c.lineTo(23,2);c.moveTo(13,28);c.quadraticCurveTo(17,21,26,17);c.stroke();for(const [a,b]of [[4,4],[26,26]])c.fillRect(a-1,b-1,2,2);
+ }else if(k===1){ // ballroom diamond and tiny flourishes
+  c.beginPath();c.moveTo(15,3);c.lineTo(26,15);c.lineTo(15,27);c.lineTo(4,15);c.closePath();c.stroke();for(let j=0;j<4;j++){const a=j*Math.PI/2;c.beginPath();c.ellipse(15+Math.cos(a)*10,15+Math.sin(a)*10,2,1.1,a,0,TAU);c.fill()}
+ }else if(k===2){ // kitchen glazed terracotta checkerboard
+  c.fillRect(3,3,12,12);c.fillRect(15,15,12,12);c.globalAlpha=clean?.32:.18;c.beginPath();c.moveTo(15,2);c.lineTo(15,28);c.moveTo(2,15);c.lineTo(28,15);c.stroke();
+ }else if(k===3){ // art deco geometric glass
+  c.beginPath();c.moveTo(3,25);c.lineTo(25,3);c.moveTo(9,28);c.lineTo(28,9);c.moveTo(2,14);c.lineTo(14,2);c.stroke();c.fillRect(4,4,2,2);c.fillRect(24,24,2,2);
+ }else{ // gilded throne carpeting
+  c.beginPath();c.roundRect(3,3,24,24,3);c.stroke();c.beginPath();c.moveTo(15,7);c.lineTo(23,15);c.lineTo(15,23);c.lineTo(7,15);c.closePath();c.stroke();c.beginPath();c.ellipse(15,15,2.5,2.5,0,0,TAU);c.fill();
+ }c.restore();
+}
+function wallEmblem(c,X,Y,kind,colors){
+ c.save();c.translate(X+15,Y+12);c.globalAlpha=.65;c.fillStyle=colors.trim;c.strokeStyle=colors.trim;c.lineWidth=.7;
+ if(kind===0){c.beginPath();c.moveTo(-5,-4);c.lineTo(5,-4);c.lineTo(4,2);c.lineTo(0,5);c.lineTo(-4,2);c.closePath();c.stroke();c.fillRect(-.6,-3,1.2,6)}
+ else if(kind===1){for(let j=0;j<4;j++){let a=j*Math.PI/2;c.beginPath();c.ellipse(Math.cos(a)*3,Math.sin(a)*3,2.4,1.2,a,0,TAU);c.fill()}c.beginPath();c.arc(0,0,1.25,0,TAU);c.fill()}
+ else if(kind===2){for(let j=-2;j<=2;j++)c.fillRect(j*2,-4,.8,8);c.strokeRect(-5.5,-5.3,11,10.6)}
+ else if(kind===3){c.beginPath();c.moveTo(0,-5);c.lineTo(5,0);c.lineTo(0,5);c.lineTo(-5,0);c.closePath();c.stroke();c.beginPath();c.moveTo(-5,0);c.lineTo(5,0);c.moveTo(0,-5);c.lineTo(0,5);c.stroke()}
+ else{c.beginPath();c.moveTo(-6,4);c.lineTo(-7,-3);c.lineTo(-3,0);c.lineTo(0,-5);c.lineTo(3,0);c.lineTo(7,-3);c.lineTo(6,4);c.closePath();c.fill()}
+ c.restore();
+}
+function buildBoard(){
+ const kind=mapIndex(),key=kind+":"+grid.map(r=>r.join("")).join("")+":"+canvas.width;
+ if(boardLayer&&cleanStamp&&boardKey===key)return;
+ const b=document.createElement("canvas");b.width=canvas.width;b.height=canvas.height;const c=b.getContext("2d");c.setTransform(b.width/(W*T),0,0,b.height/(H*T),0,0);
+ const colors=theme();c.fillStyle="#070c16";c.fillRect(0,0,W*T,H*T);const lightWall=colors.shine,edge=colors.edge;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*T,Y=y*T;
+  if(grid[y][x]){
+   rc(c,X+1,Y+3,T-2,T-1,5,"#02050c");
+   rc(c,X+.6,Y+.6,T-1.2,T-5.2,5.5,grad(c,X,Y,0,T,[[0,edge],[.22,colors.wall],[.8,colors.wall],[1,"#050912"]]));
+   c.strokeStyle=edge;c.globalAlpha=.85;c.lineWidth=.8;c.beginPath();c.roundRect(X+2.5,Y+2.5,T-5,T-9,4.2);c.stroke();c.globalAlpha=1;
+   c.fillStyle="#03081790";c.fillRect(X+4,Y+T-9,T-8,2.2);c.fillRect(X+T-6,Y+5,2.4,T-13);
+   c.strokeStyle=lightWall;c.globalAlpha=.72;c.lineWidth=.85;c.beginPath();c.moveTo(X+4,Y+T-10);c.lineTo(X+4,Y+6);c.lineTo(X+T-7,Y+6);c.stroke();c.globalAlpha=1;
+   if((x*3+y*7)%5===0||x===0||y===0||x===W-1||y===H-1)wallEmblem(c,X,Y,kind,colors);
+   if((x+y)%7===0){c.fillStyle=colors.trim;c.globalAlpha=.6;for(const [a,z] of [[5,5],[T-5,5],[5,T-9],[T-5,T-9]]){c.beginPath();c.arc(X+a,Y+z,.8,0,TAU);c.fill()}c.globalAlpha=1}
+   // Gold threshold strips on wall faces bordering corridors.
+   c.strokeStyle=colors.trim;c.lineWidth=.7;c.globalAlpha=.55;c.beginPath();
+   if(y+1<H&&grid[y+1][x]===0){c.moveTo(X+5,Y+T-7);c.lineTo(X+T-5,Y+T-7)}
+   if(x+1<W&&grid[y][x+1]===0){c.moveTo(X+T-4,Y+6);c.lineTo(X+T-4,Y+T-9)}c.stroke();c.globalAlpha=1;
+  }else{
+   rc(c,X+1,Y+1,T-2,T-2,3,grad(c,X,Y,T,T,[[0,colors.dirt],[.65,colors.dirt],[1,"#0b141f"]]));
+   c.strokeStyle="#ffffff13";c.lineWidth=.7;c.strokeRect(X+3,Y+3,T-6,T-6);floorPattern(c,X,Y,kind,colors.trim,false,x,y);
+  }
+ }
+ c.strokeStyle=colors.trim;c.globalAlpha=.6;c.lineWidth=1.2;c.strokeRect(1.5,1.5,W*T-3,H*T-3);c.globalAlpha=1;
+ // Polished floor texture cached to avoid building gradients every frame.
+ const clean=document.createElement("canvas");clean.width=Math.max(45,Math.ceil(T*drawScale));clean.height=clean.width;const s=clean.getContext("2d");s.setTransform(clean.width/T,0,0,clean.height/T,0,0);
+ rc(s,1.1,1.1,T-2.2,T-2.2,3,grad(s,0,0,T,T,[[0,colors.glow],[.075,colors.floor],[.75,colors.floor],[1,"#112b38"]]));
+ s.fillStyle=colors.glow;s.globalAlpha=.10;s.fillRect(4,3,T-8,3);s.globalAlpha=.5;s.fillRect(5,T-4.8,T-10,1);s.globalAlpha=1;floorPattern(s,0,0,kind,colors.glow,true);s.strokeStyle="#ffffff22";s.lineWidth=.7;s.strokeRect(2.5,2.5,T-5,T-5);
+ cleanStamp=clean;boardLayer=b;boardKey=key;
+}
+function draw(){
+ refreshCanvas();buildBoard();ctx.clearRect(0,0,W*T,H*T);ctx.drawImage(boardLayer,0,0,W*T,H*T);const colors=theme();
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(grid[y][x])continue;
+  const X=x*T,Y=y*T,v=dust[y][x];
+  if(v===0){
+   ctx.drawImage(cleanStamp,X,Y,T,T);
+   if((x*5+y*3)%13===0){const alpha=.16+.31*Math.max(0,Math.sin(t*3.1+x*.3+y*.4));ctx.globalAlpha=alpha;star(X+9,Y+9,3.9,colors.glow);star(X+20,Y+18,2.1,"#edfff8");ctx.globalAlpha=1}
+  }else if(v===1){
+   const s=((x*31+y*17)%7)-3;circle(X+15,Y+17,5.2,"#13171972");circle(X+15+s*.35,Y+14.7,3.6,"#d4b588");circle(X+11,Y+18,2.2,"#8e7154");circle(X+19,Y+11,1.9,"#c39766");circle(X+15+s*.35,Y+13.6,1.5,"#f9dfad");circle(X+22,Y+18,.9,"#b89469");circle(X+8,Y+12,.9,"#bf9a72");
+  }else if(v===2){
+   const pulse=1+Math.sin(t*6)*.1;ctx.save();ctx.translate(X+15,Y+15);ctx.scale(pulse,pulse);ctx.fillStyle=radial(ctx,0,0,13,[[0,"#59fef099"],[.56,"#23cbb455"],[1,"#00ffc900"]]);ctx.fillRect(-13,-13,26,26);
+   round(-5,-8,10,16,3,grad(ctx,-5,-8,10,16,[[0,"#eefff6"],[.4,"#69f2cf"],[1,"#169d9a"]]));round(-3,-11,6,4,1,"#e7fef3");round(-3,-4,6,7,1,"#153f43");star(0,-.5,2.7,"#d7fff6");ctx.restore();
+  }else if(v===3){
+   ctx.fillStyle="#263d19";ctx.beginPath();ctx.ellipse(X+15,Y+17,9,6,-.13,0,Math.PI*2);ctx.fill();circle(X+15,Y+14,5.8,"#6d963f");circle(X+10,Y+18,3.6,"#99ac58");circle(X+19,Y+11,2.2,"#c3de6b");circle(X+22,Y+20,1.5,"#76b153");
+  }
+ }
+ for(const flash of floorFx){const k=1-flash.life/(flash.duration||.42);ctx.globalAlpha=.85*(1-k);ctx.strokeStyle=flash.special?"#fff5ab":colors.glow;ctx.lineWidth=flash.special?2:1.2;ctx.beginPath();ctx.arc(flash.x*T,flash.y*T,4+k*(flash.special?22:13),0,Math.PI*2);ctx.stroke();for(let j=0;j<(flash.special?6:3);j++){const a=j*Math.PI*2/(flash.special?6:3)+k;star(flash.x*T+Math.cos(a)*(6+12*k),flash.y*T+Math.sin(a)*(6+12*k),Math.max(.4,(flash.special?4.2:2.8)*(1-k)),flash.special?"#fff2a0":colors.glow)}}ctx.globalAlpha=1;for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/.45);circle(p.x*T,p.y*T,2.2,p.c)}ctx.globalAlpha=1;
+ for(const e of foes)drawGhost(e);
+ drawRobot();if(profile.upgrades.shield>0&&shieldCooldown<=0){const [sx,sy]=pos(player);ctx.strokeStyle="#8de8ff";ctx.lineWidth=.9;ctx.globalAlpha=.38+.12*Math.sin(t*5);ctx.beginPath();ctx.arc((sx+.5)*T,(sy+.5)*T,15.5,0,TAU);ctx.stroke();ctx.globalAlpha=1}drawScoreFx();if(power){const [x,y]=pos(player),X=(x+.5)*T,Y=(y+.5)*T;ctx.strokeStyle="#64ffe4";ctx.lineWidth=1.8;ctx.globalAlpha=.6+.2*Math.sin(t*10);ctx.beginPath();ctx.arc(X,Y,15.5+Math.sin(t*8),0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
+}
+function drawScoreFx(){for(const f of scoreFx){let k=1-f.life/f.max;ctx.save();ctx.globalAlpha=Math.min(1,(1-k)*2.6);ctx.fillStyle=f.color;ctx.strokeStyle="#082027";ctx.lineWidth=2.4;ctx.font=(f.text==="SHINE!"?"bold 12px ":"bold 11px ")+"system-ui";ctx.textAlign="center";ctx.lineJoin="round";const x=Math.max(20,Math.min(W*T-20,f.x*T)),y=Math.max(15,f.y*T-19*k);ctx.strokeText(f.text,x,y);ctx.fillText(f.text,x,y);ctx.restore()}}
+function star(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.25,y-r*.25);ctx.lineTo(x+r,y);ctx.lineTo(x+r*.25,y+r*.25);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.25,y+r*.25);ctx.lineTo(x-r,y);ctx.lineTo(x-r*.25,y-r*.25);ctx.closePath();ctx.fill()}
+function drawGhost(e){
+ const [x,y]=pos(e),X=(x+.5)*T,Y=(y+.5)*T,base=power?"#7eafff":["#a9d567","#efb66e","#cda7ef"][e.i],dark=power?"#255fba":["#3b6c33","#995728","#6d3795"][e.i];
+ ctx.globalAlpha=e.sleep?.5:1;ctx.save();ctx.translate(X,Y);ctx.scale(1.05,1.05);const [trailX,trailY]=DIR[e.dir];if(!e.sleep){for(let k=3;k>=1;k--){ctx.globalAlpha=.055*(4-k);ctx.fillStyle=base;ctx.beginPath();ctx.ellipse(-trailX*k*3,-trailY*k*3+2,9-k,10-k,0,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
+ ctx.fillStyle="#0105107f";ctx.beginPath();ctx.ellipse(0,11,11,3.6,0,0,Math.PI*2);ctx.fill();
+ const bob=Math.sin(t*5.5+e.i)*1.2;ctx.translate(0,bob-1);
+ ctx.shadowColor=base;ctx.shadowBlur=power?11:7;
+ ctx.fillStyle=grad(ctx,-11,-13,22,27,[[0,"#f6fff9"],[.16,base],[.58,base],[1,dark]]);
+ ctx.beginPath();ctx.moveTo(-11,7);ctx.quadraticCurveTo(-16,0,-10.5,-8.3);ctx.bezierCurveTo(-7,-16.4,8,-16.4,11,-8.3);ctx.quadraticCurveTo(16,1,11,9);
+ for(let i=0;i<6;i++)ctx.lineTo(11-i*4.4,8+(i%2?3.7:-.5)+Math.sin(t*8+i+e.i)*1.8);
+ ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#eaffb65f";ctx.lineWidth=.65;ctx.stroke();const armBob=Math.sin(t*7+e.i)*.9;ctx.fillStyle=base;ctx.beginPath();ctx.ellipse(-10.7,4+armBob,3.7,2.4,-.4,0,Math.PI*2);ctx.ellipse(10.7,4-armBob,3.7,2.4,.4,0,Math.PI*2);ctx.fill();
+ ctx.globalAlpha=.34;ctx.strokeStyle="#ffffff";ctx.lineWidth=1.15;ctx.beginPath();ctx.ellipse(-3,-8,6,3,-.6,Math.PI,2*Math.PI);ctx.stroke();ctx.globalAlpha=e.sleep?.5:1;
+ const blink=(Math.sin(t*1.1+e.i*2)>.994);const [dx,dy]=DIR[e.dir];for(const ex of [-5,5]){if(blink){ctx.strokeStyle="#22253b";ctx.beginPath();ctx.moveTo(ex-3,-2);ctx.lineTo(ex+3,-2);ctx.stroke()}else{ctx.fillStyle="#fbffec";ctx.beginPath();ctx.ellipse(ex,-2,4.45,5.6,0,0,Math.PI*2);ctx.fill();circle(ex+dx*.9,-2+dy*1.1,2.45,"#263447");circle(ex+dx*.9-.7,-2+dy*1.1-.9,.92,"#faf9ed");circle(ex+dx*.9+.8,-2+dy*1.1+.65,.36,"#faf9ed")}}
+ if(!power){
+ ctx.fillStyle="#ffb3a7b8";ctx.beginPath();ctx.ellipse(-8.3,4.3,3.2,1.7,0,0,Math.PI*2);ctx.ellipse(8.3,4.3,3.2,1.7,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle=dark;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(-9,-8);ctx.quadraticCurveTo(-5,-10,-1,-7.8);ctx.moveTo(1,-7.8);ctx.quadraticCurveTo(5,-10,9,-8);ctx.stroke();
+ ctx.fillStyle=dark;ctx.beginPath();ctx.moveTo(-4.6,4.9);ctx.quadraticCurveTo(0,8.2,5.1,4.4);ctx.quadraticCurveTo(3,10.2,-.4,9.7);ctx.quadraticCurveTo(-3.3,9,-4.6,4.9);ctx.fill();ctx.fillStyle="#fff4df";ctx.beginPath();ctx.moveTo(-2.8,6);ctx.lineTo(3.4,5.8);ctx.quadraticCurveTo(2,7.6,-1.6,7.5);ctx.closePath();ctx.fill();if(e.i===0){circle(-10.1,8.2,1.5,"#526d35");circle(10.1,7.7,1.4,"#43672e")}
+ }else{ctx.strokeStyle=dark;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(0,5,2.7,2.9,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#ffe7d9aa";ctx.beginPath();ctx.ellipse(-9,4.3,2.6,1.4,0,0,Math.PI*2);ctx.ellipse(9,4.3,2.6,1.4,0,0,Math.PI*2);ctx.fill()}
+
+ if(e.i===0){ctx.fillStyle=grad(ctx,-11,-23,22,15,[[0,"#fff2ab"],[.55,"#ffc85b"],[1,"#af7328"]]);ctx.strokeStyle="#85451f";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-10,-10);ctx.lineTo(-12,-18);ctx.lineTo(-5,-15);ctx.lineTo(0,-22);ctx.lineTo(5,-15);ctx.lineTo(12,-18);ctx.lineTo(10,-10);ctx.closePath();ctx.fill();ctx.stroke();round(-10,-13,20,3,1,"#b77b35");circle(0,-15,2.45,"#72379f");circle(-.5,-15.5,.7,"#eac9ff");circle(-10,-18,1.4,"#fff3ae");circle(10,-18,1.4,"#fff3ae")}
+ ctx.restore();ctx.globalAlpha=1;
+}
+function drawRobot(){
+ const [x,y]=pos(player),X=(x+.5)*T,Y=(y+.5)*T;ctx.globalAlpha=grace>0&&Math.floor(t*9)%2===0?.55:1;
+ ctx.save();ctx.translate(X,Y);ctx.fillStyle="#01030b91";ctx.beginPath();ctx.ellipse(0,9,12,6,0,0,Math.PI*2);ctx.fill();ctx.rotate([0,Math.PI,Math.PI/2,-Math.PI/2][player.dir]);ctx.scale(1.07,1.07);
+ ctx.shadowColor=power?"#65ffe0":"#ffd15a";ctx.shadowBlur=9;circle(0,0,13.2,power?"#66ffd7":"#ffd663");ctx.shadowBlur=0;ctx.strokeStyle="#fff2ac";ctx.lineWidth=.7;ctx.beginPath();ctx.arc(0,0,12.2,Math.PI*.95,Math.PI*1.87);ctx.stroke();
+ circle(0,0,11.7,grad(ctx,-9,-11,20,20,[[0,"#fff4a8"],[.35,"#e4b442"],[1,"#a9671c"]]));circle(-1,0,8.9,"#172c3b");circle(-1,0,7.7,grad(ctx,-7,-7,14,14,[[0,"#6f95ad"],[.45,"#26495f"],[.75,"#122431"],[1,"#0a1524"]]));for(let i=0;i<4;i++){const a=Math.PI*.65+i*Math.PI/2;circle(Math.cos(a)*10,Math.sin(a)*10,1.15,"#86571d");circle(Math.cos(a)*10-.25,Math.sin(a)*10-.25,.6,"#fff2ac")}
+ round(-7,-5.8,12,9.5,3,grad(ctx,-7,-6,12,9,[[0,"#1b4458"],[.6,"#071725"],[1,"#051018"]]));ctx.shadowColor="#6dfff0";ctx.shadowBlur=3;circle(-3.7,-2,2.1,"#a6fff3");circle(1.3,-2,2.1,"#a6fff3");ctx.shadowBlur=0;circle(-4.1,-2.5,.65,"#f7fffa");circle(.9,-2.5,.65,"#f7fffa");ctx.strokeStyle="#62d9c9";ctx.lineWidth=.95;ctx.beginPath();ctx.moveTo(-4,1.1);ctx.quadraticCurveTo(-.9,3.2,2.1,1.1);ctx.stroke();round(6.5,-5.5,8.6,11,3,grad(ctx,7,-6,8,12,[[0,"#f5f8ee"],[1,"#9ba9bd"]]));round(11,-4,4,8,1.4,"#38535b");for(let k=0;k<3;k++){ctx.fillStyle="#bbdedc";ctx.fillRect(11.8,-2.9+k*2.85,2.5,.6)}if(player.p>0){for(let k=0;k<3;k++){const ph=(t*12+k/3)%1;ctx.globalAlpha=(1-ph)*.52;star(17+ph*3.5,-5+k*5,1.4,"#e9fff1")}ctx.globalAlpha=1}
+ for(const cy of [-6.3,6.3]){circle(9,cy,3,"#314c5b");for(let k=0;k<5;k++){const a=t*20+k*Math.PI*2/5;ctx.strokeStyle="#b9e4df";ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(9,cy);ctx.lineTo(9+Math.cos(a)*5,cy+Math.sin(a)*5);ctx.stroke()}}
+ ctx.restore();ctx.globalAlpha=1;
+}
+let last=performance.now();function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;update(dt);draw();requestAnimationFrame(frame)}
+$("workshop").onclick=openWorkshop;$("overlayUpgrades").onclick=openWorkshop;$("closeUpgrade").onclick=closeWorkshop;$("doneUpgrade").onclick=closeWorkshop;for(const [id,k]of [["Motor","motor"],["Detergent","detergent"],["Shield","shield"],["XP","xp"]])$("u"+id).onclick=()=>buyUpgrade(k);$("newMap").onclick=()=>{if(state!=="play")restart()};$("sizeChoice").onchange=()=>{if(!["ready","over","mapclear"].includes(state))return;setBoardSize($("sizeChoice").value);readBest();level=1;score=0;lives=3;newSeed();setup();state="ready"};$("speedChoice").onchange=()=>{if(!["ready","over","mapclear"].includes(state))return;difficulty=$("speedChoice").value;readBest();level=1;score=0;lives=3;setup();state="ready"};$("mapChoice").onchange=()=>{if(!["ready","over","mapclear"].includes(state))return;mapChoice=$("mapChoice").value;readBest();level=1;score=0;lives=3;newSeed();setup();state="ready"};$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector("main").requestFullscreen()}catch{}};document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";canvasDirty=true;refreshCanvas()});window.addEventListener("resize",()=>{canvasDirty=true});if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{canvasDirty=true}).observe(canvas);$("start").onclick=begin;$("pause").onclick=pauseGame;$("restart").onclick=restart;$("sound").onclick=()=>{sound=!sound;audioUI();saveAudioPrefs();if(sound){ensureAudio();setMaster();sfx("preview")}else setMaster()};$("volume").oninput=()=>{volume=Math.max(0,Math.min(1,Number($("volume").value)/100));audioUI();setMaster();saveAudioPrefs()};$("volume").onchange=()=>{ensureAudio();setMaster();sfx("preview")};$("soundStyle").onchange=()=>{const val=$("soundStyle").value;if(val==="mixed"||CLEAN_STYLES.includes(val)){soundStyle=val;auditionIndex=0;saveAudioPrefs();audioUI();playPreview()}};$("soundPreview").onclick=playPreview;audioUI();
+window.addEventListener("keydown",e=>{if($("upgradeDialog").open)return;if(e.target?.tagName==="SELECT"||e.target?.tagName==="INPUT")return;if(e.key in keys){e.preventDefault();choose(keys[e.key])}else if(e.key==="p"||e.key==="P"||e.key==="Escape"){e.preventDefault();pauseGame()}else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();if(state==="play"||state==="pause")pauseGame();else begin()}});
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();choose(names[b.dataset.dir])}));let touch=null;canvas.addEventListener("pointerdown",e=>{touch=[e.clientX,e.clientY];canvas.setPointerCapture?.(e.pointerId)});canvas.addEventListener("pointerup",e=>{if(!touch)return;let dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null;if(Math.hypot(dx,dy)>12)choose(Math.abs(dx)>Math.abs(dy)?(dx>0?0:1):(dy>0?2:3))});document.addEventListener("visibilitychange",()=>{if(document.hidden&&state==="play")pauseGame()});
+setBoardSize(boardSize);setup();requestAnimationFrame(frame);
+</script></body></html>
